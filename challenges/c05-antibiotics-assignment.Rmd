@@ -224,9 +224,7 @@ df_antibiotics %>%
   ) %>%
   mutate(bacteria = fct_reorder(bacteria, value)) %>%
   ggplot(aes(bacteria, type, fill = value)) +
-  scale_color_gradient2(midpoint = 0.1) +
-  scale_fill_gradient2(midpoint = 0.1) +
-  # scale_fill_viridis_c(trans = "log10") +
+  scale_fill_gradient2(midpoint = 0.1, trans = "log10") +
   geom_tile() +
   coord_flip()
 ```
