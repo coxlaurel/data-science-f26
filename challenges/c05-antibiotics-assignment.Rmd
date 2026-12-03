@@ -42,7 +42,7 @@ define how you will be graded, both on an individual and team basis.
 <!-- ------------------------- -->
 
 | Category | Needs Improvement | Satisfactory |
-|-------------------|----------------------------|-------------------------|
+|------------------------|------------------------|------------------------|
 | Effort | Some task **q**'s left unattempted | All task **q**'s attempted |
 | Observed | Did not document observations, or observations incorrect | Documented correct observations based on analysis |
 | Supported | Some observations not clearly supported by analysis | All observations clearly supported by analysis (table, graph, etc.) |
@@ -224,7 +224,9 @@ df_antibiotics %>%
   ) %>%
   mutate(bacteria = fct_reorder(bacteria, value)) %>%
   ggplot(aes(bacteria, type, fill = value)) +
-  scale_fill_viridis_c(trans = "log10") +
+  scale_color_gradient2(midpoint = 0.1) +
+  scale_fill_gradient2(midpoint = 0.1) +
+  # scale_fill_viridis_c(trans = "log10") +
   geom_tile() +
   coord_flip()
 ```

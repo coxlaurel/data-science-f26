@@ -162,11 +162,13 @@ df_antibiotics %>%
     names_to = "type",
     values_to = "value"
   ) %>%
+  mutate(bacteria = fct_reorder(bacteria, value)) %>%
   ggplot(aes(bacteria, value, color = type)) +
   geom_jitter() +
   scale_y_log10() +
   coord_flip() +
-  facet_wrap(~ gram, ncol = 2)
+  facet_wrap(~gram, nrow = 2, scales = "free_y") +
+  geom_hline(yintercept = 0.1)
 ```
 
 ![](c05-antibiotics-assignment_files/figure-gfm/q1.1-1.png)<!-- -->
@@ -188,11 +190,13 @@ df_antibiotics %>%
     names_to = "type",
     values_to = "value"
   ) %>%
+  mutate(bacteria = fct_reorder(bacteria, value)) %>%
   ggplot(aes(type, value, color = gram)) +
   geom_point() +
   scale_y_log10() +
   coord_flip() +
-  facet_wrap(~ bacteria, ncol = 3)
+  facet_wrap(~ bacteria, ncol = 3) +
+  geom_hline(yintercept = 0.1)
 ```
 
 ![](c05-antibiotics-assignment_files/figure-gfm/q1.2-1.png)<!-- -->
@@ -213,10 +217,12 @@ df_antibiotics %>%
     names_to = "type",
     values_to = "value"
   ) %>%
+  mutate(bacteria = fct_reorder(bacteria, value)) %>%
   ggplot(aes(bacteria, value, color = gram)) +
   geom_boxplot() +
   scale_y_log10() +
-  coord_flip()
+  coord_flip() +
+  geom_hline(yintercept = 0.1)
 ```
 
 ![](c05-antibiotics-assignment_files/figure-gfm/q1.3-1.png)<!-- -->
@@ -237,10 +243,12 @@ df_antibiotics %>%
     names_to = "type",
     values_to = "value"
   ) %>%
+  mutate(bacteria = fct_reorder(bacteria, value)) %>%
   ggplot(aes(bacteria, value, fill = type)) +
   geom_bar(stat = "identity", position = position_dodge()) +
   scale_y_log10() +
-  coord_flip()
+  coord_flip() + 
+  geom_hline(yintercept = 0.1)
 ```
 
 ![](c05-antibiotics-assignment_files/figure-gfm/q1.4-1.png)<!-- -->
@@ -261,8 +269,9 @@ df_antibiotics %>%
     names_to = "type",
     values_to = "value"
   ) %>%
+  mutate(bacteria = fct_reorder(bacteria, value)) %>%
   ggplot(aes(bacteria, type, fill = value)) +
-  scale_fill_viridis_c(trans = "log10") +
+  scale_fill_gradient2(midpoint = 0.1, trans = "log10") +
   geom_tile() +
   coord_flip()
 ```
@@ -293,7 +302,14 @@ opportunity to think about why this is.**
 - What is your response to the question above?
 
   - The 3 antibiotics vary quite a bit against bacteria of different
-    genera and Gram stain.
+    genera and Gram stain. For instance, Penicillin is the only
+    effective antibiotic for the bacterias Bacillus anthracis,
+    Streptococcus viridans, and Streptococcus hemolyticus but not
+    effective (within MIC value) for Pseudomonas aeruginosa, Aerobacter
+    aerogenes, and Klebsiella pneumoniae. Also, Gram strains that are
+    positive have a higher rate of being effective than negative Gram
+    strains. But out of the negative Gram strains, neomycin performs
+    better then the other antibiotics across the bacteria types.
 
 - Which of your visuals above (1 through 5) is **most effective** at
   helping to answer this question?
