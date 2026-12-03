@@ -198,6 +198,7 @@ square $x \in [0, 1]$ and $y \in [0, 1]$.
 ``` r
 ## TASK: Choose a sample size and generate samples
 n <- 50 # Choose a sample size
+set.seed(1)
 df_q1 <- tibble(x = runif(n, min = 0, max = 1),
                 y = runif(n, min = 0, max = 1)
           ) # Generate the data
@@ -325,7 +326,7 @@ df_q3
     ## # A tibble: 1 × 1
     ##   pi_est
     ##    <dbl>
-    ## 1   3.04
+    ## 1   3.12
 
 Use the following to check that you’ve used the correct variable names.
 (NB. This does not check correctness.)
@@ -433,7 +434,7 @@ df_q5
     ## # A tibble: 1 × 2
     ##   pi_lo pi_up
     ##   <dbl> <dbl>
-    ## 1  2.56  3.52
+    ## 1  2.64  3.52
 
 ### **q6** CLT confidence interval
 
@@ -449,7 +450,6 @@ in both q5 and q6. If they disagree strongly, that suggests that you’ve
 done something *wrong* in one of the tasks….
 
 ``` r
-set.seed(1)
 df_q6 <- df_q1 %>%
   mutate(stat_val = stat(x, y)) %>%
   summarize(
@@ -463,7 +463,7 @@ df_q6
     ## # A tibble: 1 × 2
     ##     low  high
     ##   <dbl> <dbl>
-    ## 1  2.56  3.52
+    ## 1  2.66  3.58
 
 **Observations**:
 
@@ -471,8 +471,8 @@ df_q6
   - Bootstrap CI: yes
   - CLT CI: yes
 - How closely do your bootstrap CI and CLT CI agree?
-  - They’re very similar. The lower bound is a 0.032008 difference and
-    the upper bound is a 0.047992 difference.
+  - They’re very similar. The lower bound is a 0.016053 difference and
+    the upper bound is a 0.063947 difference.
 - Comment on the width of your CI(s). Would your estimate of $\pi$ be
   good enough for roughly estimating an area (e.g., to buy enough paint
   for an art project)? Would your estimate of $\pi$ be good enough for
