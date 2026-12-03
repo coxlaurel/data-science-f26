@@ -24,7 +24,7 @@ Unlike exercises, **challenges will be graded**. The following rubrics define ho
 <!-- ------------------------- -->
 
 | Category | Needs Improvement | Satisfactory |
-|-------------------|-----------------------------|-------------------------|
+|-------------------|----------------------------|-------------------------|
 | Effort | Some task **q**'s left unattempted | All task **q**'s attempted |
 | Observed | Did not document observations, or observations incorrect | Documented correct observations based on analysis |
 | Supported | Some observations not clearly supported by analysis | All observations clearly supported by analysis (table, graph, etc.) |
@@ -296,6 +296,7 @@ Compute a CLT-based confidence interval for $\pi$ at the 95% confidence level (`
 *Hint 2*: You have computed the same thing (a 95% confidence interval) in both q5 and q6. If they disagree strongly, that suggests that you've done something *wrong* in one of the tasks....
 
 ```{r q6-task}
+set.seed(1)
 df_q6 <- df_q1 %>%
   mutate(stat_val = stat(x, y)) %>%
   summarize(
@@ -312,10 +313,10 @@ df_q6
   - Bootstrap CI: yes
   - CLT CI: yes
 - How closely do your bootstrap CI and CLT CI agree?
-  - They're very similar. The lower bound is a 0.037556 difference and the upper bound is a 0.042444 difference.
+  - They're very similar. The lower bound is a 0.032008 difference and the upper bound is a 0.047992 difference.
 - Comment on the width of your CI(s). Would your estimate of $\pi$ be good enough for roughly estimating an area (e.g., to buy enough paint for an art project)? Would your estimate of $\pi$ be good enough for precisely calculating a trajectory (e.g., sending a rocket into orbit)?
-  - For a rough estimate, it' good enough if you're using the higher estimate - that way you have a little more paint then you need. My lower estimates are much lower than $\pi$ and you wouldn't have enough paint
-  - As a precise estimate, it's not good enough because the width between my low and high confidence intervals are quite wide and not precise.
+  - For a rough estimate, it' good enough if you're using the higher estimate - that way you have a little more paint then you need. My lower estimates are much lower than $\pi$ and you wouldn't have enough paint.
+  - As a precise estimate, it's not good enough because there's a gap between my lower and upper bound. Sending a rocket into orbit requires exceptional precision. If we're using the my estimate to calculate an angle for launch, even the smallest angle difference can make a noticeable impact once the rocket has traveled extremely far from earth.
 - What would be a *valid* way to make your CI more narrow?
   - A valid way of making the CI more narrow would be to increase the sample size. As number of samples increase, the sample mean more accurately reflects the population and therefore would narrow the CIs.
 

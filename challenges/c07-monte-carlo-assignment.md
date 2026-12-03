@@ -325,7 +325,7 @@ df_q3
     ## # A tibble: 1 × 1
     ##   pi_est
     ##    <dbl>
-    ## 1   3.28
+    ## 1   3.04
 
 Use the following to check that you’ve used the correct variable names.
 (NB. This does not check correctness.)
@@ -433,7 +433,7 @@ df_q5
     ## # A tibble: 1 × 2
     ##   pi_lo pi_up
     ##   <dbl> <dbl>
-    ## 1   2.8  3.68
+    ## 1  2.56  3.52
 
 ### **q6** CLT confidence interval
 
@@ -449,6 +449,7 @@ in both q5 and q6. If they disagree strongly, that suggests that you’ve
 done something *wrong* in one of the tasks….
 
 ``` r
+set.seed(1)
 df_q6 <- df_q1 %>%
   mutate(stat_val = stat(x, y)) %>%
   summarize(
@@ -462,7 +463,7 @@ df_q6
     ## # A tibble: 1 × 2
     ##     low  high
     ##   <dbl> <dbl>
-    ## 1  2.85  3.71
+    ## 1  2.56  3.52
 
 **Observations**:
 
@@ -470,8 +471,8 @@ df_q6
   - Bootstrap CI: yes
   - CLT CI: yes
 - How closely do your bootstrap CI and CLT CI agree?
-  - They’re very similar. The lower bound is a 0.037556 difference and
-    the upper bound is a 0.042444 difference.
+  - They’re very similar. The lower bound is a 0.032008 difference and
+    the upper bound is a 0.047992 difference.
 - Comment on the width of your CI(s). Would your estimate of $\pi$ be
   good enough for roughly estimating an area (e.g., to buy enough paint
   for an art project)? Would your estimate of $\pi$ be good enough for
@@ -480,10 +481,13 @@ df_q6
   - For a rough estimate, it’ good enough if you’re using the higher
     estimate - that way you have a little more paint then you need. My
     lower estimates are much lower than $\pi$ and you wouldn’t have
-    enough paint
-  - As a precise estimate, it’s not good enough because the width
-    between my low and high confidence intervals are quite wide and not
-    precise.
+    enough paint.
+  - As a precise estimate, it’s not good enough because there’s a gap
+    between my lower and upper bound. Sending a rocket into orbit
+    requires exceptional precision. If we’re using the my estimate to
+    calculate an angle for launch, even the smallest angle difference
+    can make a noticeable impact once the rocket has traveled extremely
+    far from earth.
 - What would be a *valid* way to make your CI more narrow?
   - A valid way of making the CI more narrow would be to increase the
     sample size. As number of samples increase, the sample mean more
