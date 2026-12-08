@@ -474,7 +474,7 @@ df_data %>%
   - Nantucket’s median household income for all categories are
     concentrated around a similar point.
   - Dukes and Nantucket both have large gaps between their low and high
-    CIs fro all categories.
+    CI endpoints for all categories.
 - Can you confidently distinguish between household incomes in Suffolk
   county? Why or why not?
   - I can’t confidently distinguish household incomes in Suffolk county
@@ -516,8 +516,12 @@ df_data %>%
 
 - What *overall* trend do you see between `SE` and population? Why might
   this trend exist?
-  - As the population increases, the SE decreases. I think this exist
-    because the SE equation factors in the sampling population number.
+  - We see that as population_estimate increases, the SE tends to
+    decrease. This trend might exist because if the Census Bureau
+    collects samples proportional to the population, then as the
+    population_estimate increases so does the sample size. And we know
+    that SE decreases as sampling size increases - larger samples have
+    less sampling variability.
 - What does this *overall* trend tell you about the relative ease of
   studying small vs large counties?
   - The overall trend tells us that small counties have a higher
