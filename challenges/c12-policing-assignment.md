@@ -265,20 +265,22 @@ hypothesis test.
 df_data %>%
   mutate(equal = subject_race == tolower(raw_Race)) %>%
   group_by(subject_race) %>%
-  count(equal)
+  summarize(
+    proportional_match = mean(equal, na.rm = TRUE),
+    total = n()
+  )
 ```
 
     ## # A tibble: 7 × 3
-    ## # Groups:   subject_race [7]
-    ##   subject_race           equal       n
-    ##   <fct>                  <lgl>   <int>
-    ## 1 asian/pacific islander FALSE  166842
-    ## 2 black                  TRUE   351610
-    ## 3 hispanic               TRUE   338317
-    ## 4 white                  TRUE  2529780
-    ## 5 other                  FALSE   11008
-    ## 6 unknown                FALSE   17017
-    ## 7 <NA>                   NA       1664
+    ##   subject_race           proportional_match   total
+    ##   <fct>                               <dbl>   <int>
+    ## 1 asian/pacific islander                  0  166842
+    ## 2 black                                   1  351610
+    ## 3 hispanic                                1  338317
+    ## 4 white                                   1 2529780
+    ## 5 other                                   0   11008
+    ## 6 unknown                                 0   17017
+    ## 7 <NA>                                  NaN    1664
 
 **Observations**
 
@@ -290,8 +292,12 @@ Between the two hypotheses:
 which is most plausible, based on your results?
 
 - I think the second hypothesis is more plausible, because Asian/Pacific
-  Islander does not align between raw_race and subject_race despite both
-  columns having that factor.
+  Islander has a proportional match of 0 between overlap in subject_race
+  and race_Raw. This indicates that while there’s a large number of
+  Asian/Pacific Islander in subject_race, none are matched to race_Raw.
+  This is most likely because race_Raw is a more specific race within
+  the Asian/Pacific Islander category that’s then procced the
+  subject_race.
 
 ## Vis
 

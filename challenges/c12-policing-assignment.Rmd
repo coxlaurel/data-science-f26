@@ -22,7 +22,7 @@ Unlike exercises, **challenges will be graded**. The following rubrics define ho
 <!-- ------------------------- -->
 
 | Category | Needs Improvement | Satisfactory |
-|-------------------|-----------------------------|-------------------------|
+|-------------------|----------------------------|-------------------------|
 | Effort | Some task **q**'s left unattempted | All task **q**'s attempted |
 | Observed | Did not document observations, or observations incorrect | Documented correct observations based on analysis |
 | Supported | Some observations not clearly supported by analysis | All observations clearly supported by analysis (table, graph, etc.) |
@@ -116,7 +116,10 @@ df_data %>%
 df_data %>%
   mutate(equal = subject_race == tolower(raw_Race)) %>%
   group_by(subject_race) %>%
-  count(equal)
+  summarize(
+    proportional_match = mean(equal, na.rm = TRUE),
+    total = n()
+  )
 ```
 
 **Observations**
@@ -128,7 +131,7 @@ Between the two hypotheses:
 
 which is most plausible, based on your results?
 
-- I think the second hypothesis is more plausible, because Asian/Pacific Islander does not align between raw_race and subject_race despite both columns having that factor.
+- I think the second hypothesis is more plausible, because Asian/Pacific Islander has a proportional match of 0 between overlap in subject_race and race_Raw. This indicates that while there's a large number of Asian/Pacific Islander in subject_race, none are matched to race_Raw. This is most likely because race_Raw is a more specific race within the Asian/Pacific Islander category that's then procced the subject_race.
 
 ## Vis
 
