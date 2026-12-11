@@ -564,7 +564,9 @@ df_normalized %>%
     !is.na(cases_per100k) &
     !is.na(deaths_per100k) &
     (cases_per100k < 200) &
-    (deaths_per100k < 200)
+    (deaths_per100k < 200) &
+    date >= as.Date("2020-03-01") &
+    date <= as.Date("2020-04-30")
   ) %>%
   summarise(
     case_mean = mean(cases_per100k),
@@ -577,16 +579,19 @@ df_normalized %>%
     ## # A tibble: 1 × 4
     ##   case_mean case_sd death_mean death_sd
     ##       <dbl>   <dbl>      <dbl>    <dbl>
-    ## 1      71.3    55.8       1.95     4.32
+    ## 1      40.1    42.2       1.32     3.32
 
 - Which rows did you pick?
   - I picked rows where cases and deaths per 100k weren’t NA and were
-    less than 200.
+    less than 200 during the first peak/high COVID case wave.
 - Why?
-  - Because the cases/deaths per100k could range from less than 1 to the
-    thousands. I suspect that counties with small populations are over
-    contributing to the cases mean and sd since we multiply them by
-    100000 which inflates the per100k value.
+  - I choose to filter for the first big Covid wave dates because it’s
+    an interesting milestone in the COVID-19 timeline.
+  - I filtered out those less than 200 because the cases/deaths per100k
+    could range from less than 1 to the thousands. I suspect that
+    counties with small populations are over contributing to the cases
+    mean and sd since we multiply them by 100000 which inflates the
+    per100k value.
 
 ### **q7** Find and compare the top 10
 
@@ -655,6 +660,15 @@ top_deaths
 - When did these “largest values” occur?
   - Cases: 2022-05-12
   - Deaths: 2022-02-19
+- Compared to my means found in question 6…
+  - Case mean: The top 10 highest case counties are extremely large
+    compared to my case mean of ~40. The range in the top ten is
+    ~49817-192156. The top 10 highest death counties have cases_per100k
+    closer to my mean than the top case counties, but they’re still many
+    times larger (sitting around 18476-161764).
+  - Death mean: The top 10 highest case counties and death counties also
+    have much higher deaths_per100k than my death mean of ~1.319. They
+    range between ~50-980 and ~946-1359 respectively.
 
 ## Self-directed EDA
 
