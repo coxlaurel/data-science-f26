@@ -215,7 +215,10 @@ summary(df_psaap)
 
 - From our initial checks we know the columns and the data types that
   are in the dataset.
+  - There are 19 columns, all of which are numeric types.
 - We also can see the ranges of values for each column.
+  - Some have a large range like avg_q which is 335025-1498542
+  - Some have a small range like rho_f which is 0.9637-1.4871
 - When we compare the mean and median, this can help us gauge whether or
   not they’re outliers. Additionally, that mean and median value helps
   give us a sense of what a typical value in that column generally is.
@@ -260,10 +263,9 @@ of fluid, for different experimental settings (e.g. different dimensions
 ##       design your visual to handle the multiple simulations,
 ##       each identified by different values of idx
 df_psaap %>%
-  ggplot(aes(x, T_norm, color = idx)) +
+  ggplot(aes(x, T_norm, color = idx, group = idx)) +
   geom_point() +
-  geom_line() +
-  facet_wrap(~ idx)
+  geom_line()
 ```
 
 ![](c11-psaap-assignment_files/figure-gfm/q2-task-1.png)<!-- -->
@@ -406,7 +408,9 @@ df_psaap %>%
     leave out those columns because they aren’t useful parameters to us
     when investigating input parameters that effect T_norm.
 - Which inputs are *statistically significant*, according to the model?
-  - X, L, W are the top 3 most significant inputs.
+  - The statistically significant inputs include x, L, W, U_0, C_fp,
+    d_p, and I_0. Their p values are are within our significance
+    threshold of \< 0.05.
 - What is the regression coefficient for `x`? What about the regression
   coefficient for `T_f`?
   - The regression coefficient of x is 1.018323e+00.
@@ -420,15 +424,17 @@ df_psaap %>%
   - The standard deviation captures the variation of the values for each
     variable. Whereas the regression coefficient uses SD to calculate
     the Beta component in our regression model.
+  - x has the larger regression coefficient but a smaller standard
+    deviation. Whereas T_f is the opposite, it has a smaller regression
+    coefficient but larger standard deviation.
 - Note that literally *all* of the inputs above have *some* effect on
   the output `T_norm`; so they are all “significant” in that sense. What
   does this tell us about the limitations of statistical significance
   for interpreting regression coefficients?
   - The regression coefficient statistical significance is determined by
-    the P value, of larger than 0.5. But when all of the inputs are
-    deemed significant, our findings are flattened because there is
-    still more analysis that can be done between variables - instead of
-    chalking it all up to “they’re all significant”.
+    the P value when smaller than 0.05. The limitations of statistical
+    significance is that we can fail to overlook/awknowledge the other
+    variables that contribute little effect on the output.
 
 ## Contrasting CI and PI
 
@@ -659,16 +665,16 @@ df_design %>%
     ## 1   1.46   1.88   2.30
 
 ``` r
-mse(fit_q6, df_train)
+mse(fit_q6, df_validate)
 ```
 
-    ## [1] 0.07845554
+    ## [1] 0.04932746
 
 ``` r
-rsquare(fit_q6, df_train)
+rsquare(fit_q6, df_validate)
 ```
 
-    ## [1] 0.6626266
+    ## [1] 0.6759518
 
 ``` r
 df_validate %>%

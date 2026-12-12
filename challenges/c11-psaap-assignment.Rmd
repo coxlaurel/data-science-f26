@@ -22,7 +22,7 @@ Unlike exercises, **challenges will be graded**. The following rubrics define ho
 <!-- ------------------------- -->
 
 | Category | Needs Improvement | Satisfactory |
-|-------------------|-----------------------------|-------------------------|
+|------------------------|------------------------|------------------------|
 | Effort | Some task **q**'s left unattempted | All task **q**'s attempted |
 | Observed | Did not document observations, or observations incorrect | Documented correct observations based on analysis |
 | Supported | Some observations not clearly supported by analysis | All observations clearly supported by analysis (table, graph, etc.) |
@@ -82,7 +82,10 @@ summary(df_psaap)
 **Observations**:
 
 - From our initial checks we know the columns and the data types that are in the dataset.
+  - There are 19 columns, all of which are numeric types.
 - We also can see the ranges of values for each column.
+  - Some have a large range like avg_q which is 335025-1498542
+  - Some have a small range like rho_f which is 0.9637-1.4871
 - When we compare the mean and median, this can help us gauge whether or not they're outliers. Additionally, that mean and median value helps give us a sense of what a typical value in that column generally is.
 
 The important variables in this dataset are:
@@ -121,10 +124,9 @@ The primary output of interest is `T_norm = (avg_T - T_f) / T_f`, the normalized
 ##       design your visual to handle the multiple simulations,
 ##       each identified by different values of idx
 df_psaap %>%
-  ggplot(aes(x, T_norm, color = idx)) +
+  ggplot(aes(x, T_norm, color = idx, group = idx)) +
   geom_point() +
-  geom_line() +
-  facet_wrap(~ idx)
+  geom_line()
 ```
 
 ## Modeling
@@ -203,7 +205,7 @@ df_psaap %>%
 - Which columns are excluded in the model formula above? What categories do these belong to? Why are these important quantities to leave out of the model?
   - idx, avg_q, avg_t, and rms_T are excluded. Idx belongs to the Metadata category and the others are Outputs. It's important to leave out those columns because they aren't useful parameters to us when investigating input parameters that effect T_norm.
 - Which inputs are *statistically significant*, according to the model?
-  - X, L, W are the top 3 most significant inputs.
+  - The statistically significant inputs include x, L, W, U_0, C_fp, d_p, and I_0. Their p values are are within our significance threshold of \< 0.05.
 - What is the regression coefficient for `x`? What about the regression coefficient for `T_f`?
   - The regression coefficient of x is 1.018323e+00.
   - The regression coefficient of T_f is -3.791436e-04
@@ -212,8 +214,9 @@ df_psaap %>%
   - The standard deviation of T_f is 38.94204
 - How do these standard deviations relate to the regression coefficients for `x` and `T_f`?
   - The standard deviation captures the variation of the values for each variable. Whereas the regression coefficient uses SD to calculate the Beta component in our regression model.
+  - x has the larger regression coefficient but a smaller standard deviation. Whereas T_f is the opposite, it has a smaller regression coefficient but larger standard deviation.
 - Note that literally *all* of the inputs above have *some* effect on the output `T_norm`; so they are all "significant" in that sense. What does this tell us about the limitations of statistical significance for interpreting regression coefficients?
-  - The regression coefficient statistical significance is determined by the P value, of larger than 0.5. But when all of the inputs are deemed significant, our findings are flattened because there is still more analysis that can be done between variables - instead of chalking it all up to "they're all significant".
+  - The regression coefficient statistical significance is determined by the P value when smaller than 0.05. The limitations of statistical significance is that we can fail to overlook/awknowledge the other variables that contribute little effect on the output.
 
 ## Contrasting CI and PI
 
